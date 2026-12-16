@@ -1,7 +1,0 @@
-apiVersion: v1
-kind: ConfigMap
-metadata:
-  name: zsr-demo-extra
-  namespace: zsr-gitops
-data:
-  hello: "world"
