@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: zsr-whoami
+  namespace: zsr-gitops
+  labels:
+    app: zsr-whoami
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: zsr-whoami
+  template:
+    metadata:
+      labels:
+        app: zsr-whoami
+    spec:
+      containers:
+        - name: whoami
+          image: traefik/whoami:v1.12.0
+          ports:
+            - name: http
+              containerPort: 80
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+            initialDelaySeconds: 2
+            periodSeconds: 5
